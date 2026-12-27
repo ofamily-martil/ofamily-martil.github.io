@@ -42,7 +42,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .spark{position:absolute;color:var(--acc);font-size:14px;animation:htw 3s ease-in-out infinite}
 @keyframes htw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.9;transform:scale(1.1)}}
-.hero .txt{position:relative;text-align:center;padding:6px 22px 22px}
+.hero .txt{position:relative;text-align:center;padding:14px 22px 22px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--acc2);font-weight:800;font-size:14px}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px #5e7f4530}
 .hero h1{font:700 clamp(42px,12vw,64px)/1.15 "Aref Ruqaa",Cairo;margin:10px 0 2px;background:linear-gradient(180deg,#D9B25A 0%,#B48526 60%,#9C7424 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -50,7 +50,7 @@ html[lang=fr] .hero h1,html[lang=en] .hero h1,html[lang=de] .hero h1,html[lang=e
 .orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--acc);margin:2px 0 10px}
 .orn b{height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--acc))}
 .orn b:last-child{transform:scaleX(-1)}
-.hero p{margin:0 auto;max-width:26ch;color:#6A4630;font-size:18px;font-weight:800;line-height:1.7}
+.hero p{margin:0 auto;max-width:26ch;color:#7A5E45;font-size:17px;font-weight:500;line-height:1.8}
 .cta{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .cta a{border-radius:16px;height:52px;padding:0 14px;white-space:nowrap;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .cta .p{background:#6A4630;color:#FFF8EA;box-shadow:0 10px 20px -10px #6a4630aa;flex:1.2}
@@ -174,7 +174,6 @@ html[lang=ar] .cat h2{font-family:"Aref Ruqaa",Cairo}
       <img class="dish d-l" src="./pizza.webp" alt=""><img class="dish d-main" src="./za3za3.webp" alt=""><img class="dish d-r" src="./ftour.webp" alt="">
     </div>
     <div class="txt">
-      <span class="eyebrow fade"><i></i><span data-i="eyebrow"></span></span>
       <h1 class="fade" data-i="h1"></h1>
       <div class="orn fade" aria-hidden="true"><b></b>✦<b></b></div>
       <p class="fade" data-i="lead"></p>
@@ -243,11 +242,11 @@ const T = {
  h1:{ar:'نكهات تجمعنا',fr:'Des saveurs qui nous rassemblent',en:'Flavours that bring us together',de:'Aromen, die uns verbinden',es:'Sabores que nos unen'},
  lead:{ar:'معانا نتا ماشي زبون عادي… كنعتبروك من الفاميلي.',fr:'Avec nous, vous n\'êtes pas un client comme les autres… vous êtes de la famille.',en:'With us, you\'re not just a customer… you\'re family.',de:'Bei uns sind Sie nicht irgendein Kunde… Sie gehören zur Familie.',es:'Con nosotros no eres un cliente cualquiera… eres de la familia.'},
  cta1:{ar:'شوف المنيو ↓',fr:'Voir le menu ↓',en:'See the menu ↓',de:'Zum Menü ↓',es:'Ver el menú ↓'},
- cta2:{ar:'⭐ المميزين',fr:'⭐ Signatures',en:'⭐ Signatures',de:'⭐ Spezialitäten',es:'⭐ Especiales'},
+ cta2:{ar:'⭐ أطباق الدار',fr:'⭐ Signatures',en:'⭐ Signatures',de:'⭐ Spezialitäten',es:'⭐ Especiales'},
  f1:{ar:'توصيل فمرتيل',fr:'Livraison à Martil',en:'Delivery in Martil',de:'Lieferung in Martil',es:'Entrega en Martil'},
  f2:{ar:'عصائر طبيعية',fr:'Jus naturels',en:'Fresh juices',de:'Frische Säfte',es:'Zumos naturales'},
  f3:{ar:'جلسة عائلية',fr:'Espace familial',en:'Family seating',de:'Familienplätze',es:'Espacio familiar'},
- top:{ar:'الأطباق الخاصة بالدار',fr:'Signature O\'FAMILY',en:'O\'FAMILY signatures',de:'O\'FAMILY Spezialitäten',es:'Especialidades O\'FAMILY'},
+ top:{ar:'أطباق الدار',fr:'Signature O\'FAMILY',en:'O\'FAMILY signatures',de:'O\'FAMILY Spezialitäten',es:'Especialidades O\'FAMILY'},
  swipe:{ar:'اسحب ←',fr:'Glissez →',en:'Swipe →',de:'Wischen →',es:'Desliza →'},
  wa:{ar:'صيفط الطلب فالواتساب',fr:'Commander sur WhatsApp',en:'Order on WhatsApp',de:'Per WhatsApp bestellen',es:'Pedir por WhatsApp'},
  i4h:{ar:'العنوان والأوقات',fr:'Adresse et horaires',en:'Address & hours',de:'Adresse & Öffnungszeiten',es:'Dirección y horario'},
