@@ -51,7 +51,7 @@ html[lang=ar] .sec-h h2{font-family:"Aref Ruqaa",Cairo}
 .feat h3{margin:0;font-size:16px;line-height:1.25}
 
 .tile{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#FFFFFF,#EFE3CB 80%)}
-.tile img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 6px 8px #6a463033)}
+.tile{overflow:hidden}.tile img{position:absolute;inset:7%;width:86%;height:86%;max-width:none;object-fit:contain;filter:drop-shadow(0 6px 8px #6a463033)}
 .star{color:var(--acc);font-size:15px;margin-inline-start:4px}
 
 nav{position:sticky;top:0;z-index:8;margin-top:22px;background:#F7EFE0e6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -251,45 +251,45 @@ const T = {
 const D = (ar,fr)=>({ar,fr});
 // item: [name, arabic, price | [[size,price],...], desc{ar,fr} | null, img override]
 const cats = [
- {id:'ftour', img:'ftour', t:{ar:'الفطور',fr:'Petit-déjeuner',en:'Breakfast',de:'Frühstück',es:'Desayuno'},
+ {id:'ftour', img:null, t:{ar:'الفطور',fr:'Petit-déjeuner',en:'Breakfast',de:'Frühstück',es:'Desayuno'},
   d:{ar:'كل فطور: مشروب سخون على اختيارك (قهوة، أتاي ولا حليب)، ماء معدني وعصير برتقال صغير هدية.',fr:'Chaque ftour : boisson chaude au choix (café, thé ou lait), eau minérale et petit jus d’orange offert.',en:'Every breakfast: hot drink of your choice (coffee, tea or milk), mineral water and a free small orange juice.',de:'Jedes Frühstück: Heißgetränk nach Wahl (Kaffee, Tee oder Milch), Mineralwasser und ein kleiner Orangensaft gratis.',es:'Cada desayuno: bebida caliente a elegir (café, té o leche), agua mineral y un zumo de naranja pequeño de regalo.'},
   items:[
   ['Tétouani','تطواني',30,D('بيضة، فرماج، جبن بلدي، مورتاديلا، زيتون، زيت، خبز','1 œuf, fromage, jben beldi, mortadelle, olives, huile, pain')],
   ['Chamali','شمالي',45,D('جوج بيضات، جبن، فرماج، فرماج أحمر، ديند مدخن، لانشون، مورتاديلا شيف، زيت، زيتون، خبز','2 œufs, jben, fromage, fromage rouge, dinde fumée, luncheon, mortadelle Chef, huile, olives, pain')],
   ['Fassi','فاسي',45,D('طاجين الخليع بجوج بيضات، زيتون، خبز','Tajine de khlii aux 2 œufs, olives, pain')],
-  ['Beldi','بلدي',40,D('رغايف، حرشة، خبز محمص، جبن، زبدة، عسل، أملو، فرماج، زيت، زيتون','Rghaif, harcha, pain grillé, jben, beurre, miel, amlou, fromage, huile, olives')],
+  ['Beldi','بلدي',40,D('رغايف، حرشة، خبز محمص، جبن، زبدة، عسل، أملو، فرماج، زيت، زيتون','Rghaif, harcha, pain grillé, jben, beurre, miel, amlou, fromage, huile, olives'),'ftour'],
   ['Jebli','جبلي',30,D('طاجين البيصارة، زيتون، زيت، خبز','Tajine de bissara, olives, huile, pain')],
   ['Espagnol','إسباني',40,D('بيضة، فرماج مانشيغو ولا كيسو دي بولا، طماطم مهروسة، خبز محمص، زيت، زيتون','Œuf, manchego ou queso de bola, purée de tomate, pain grillé, huile, olives')],
   ['Régime','ريجيم',45,D('جوج بيضات بوشي، فرماج أحمر، أفوكا، توست محمص، سلطة فواكه','2 œufs pochés, fromage rouge, avocat, toast grillé, salade de fruits')],
   ["Ftour O'FAMILY",'فطور أوفاميلي',45,D('سلطة فواكه، جوج كروك بالفرماج، شاركوتري، بيضة','Salade de fruits, 2 croques au fromage, charcuterie, œuf')],
   ['Enfant','فطور الأطفال',30,D('حليب بالشوكولا، ماء معدني، كورن فليكس، بانكيك، ياغورت','Lait au chocolat, eau minérale, corn flakes, pancakes, yaourt')]]},
- {id:'carte', img:'omelette', t:{ar:'حسب الاختيار',fr:'À la carte',en:'À la carte',de:'À la carte',es:'A la carta'}, d:null,
-  items:[['Omelette nature','أومليت عادية',15],['Omelette fromage','أومليت بالفرماج',20],['Omelette fromage & charcuterie','أومليت بالشاركوتري',25],['Omelette fromage & champignons','أومليت بالفطر',30],['Croque-monsieur','كروك مسيو',25],['Croque-madame','كروك مدام',30],['M9ila œuf & tomate','مقلية بالبيض والطماطم',20]]},
+ {id:'carte', img:null, t:{ar:'حسب الاختيار',fr:'À la carte',en:'À la carte',de:'À la carte',es:'A la carta'}, d:null,
+  items:[['Omelette nature','أومليت عادية',15],['Omelette fromage','أومليت بالفرماج',20,null,'omelette'],['Omelette fromage & charcuterie','أومليت بالشاركوتري',25],['Omelette fromage & champignons','أومليت بالفطر',30],['Croque-monsieur','كروك مسيو',25],['Croque-madame','كروك مدام',30],['M9ila œuf & tomate','مقلية بالبيض والطماطم',20]]},
  {id:'entrees', img:null, t:{ar:'المقبلات',fr:'Entrées',en:'Starters',de:'Vorspeisen',es:'Entrantes'}, d:null,
   items:[['Salade César','سلطة سيزار',30],["Salade O'FAMILY",'سلطة أوفاميلي',40],['Harira','حريرة',15,D('تمر، شباكية، بيضة مسلوقة','Dattes, chebakia, œuf dur')],['Harira complète','حريرة كاملة',25,D('تمر، شباكية، بيضة، مملحات','Dattes, chebakia, œuf, salés')],['Tchicha complète','تشيشة كاملة',15,D('شوربة الشعير','Soupe marocaine d’orge')]]},
- {id:'jus', img:'mangue', t:{ar:'عصائر طبيعية',fr:'Jus naturels',en:'Fresh juices',de:'Frische Säfte',es:'Zumos naturales'}, d:null,
-  items:[['Orange','برتقال',15],['Citron','حامض',15],['Gingembre','زنجبيل',20],['Pomme','تفاح',18],['Banane','موز',18],['Avocat','أفوكادو',20],['Panaché','بناشي',20],['Fraise','فريز',20],['Avocat fruits secs','أفوكادو بالفواكه الجافة',28],['Papaye','بابايا',20],['Mangue','مانجو',20],['Ananas','أناناس',20],['Amande','لوز',20],['Kiwi','كيوي',20],['Exotique','إكزوتيك',20],['Dragon','فاكهة التنين',25],['Bogos','بوغوس',25],['Fruits rouges','الفواكه الحمراء',25]]},
- {id:'zaz', img:'za3za3', t:{ar:'زعزع',fr:'Za3za3',en:'Za3za3',de:'Za3za3',es:'Za3za3'},
+ {id:'jus', img:null, t:{ar:'عصائر طبيعية',fr:'Jus naturels',en:'Fresh juices',de:'Frische Säfte',es:'Zumos naturales'}, d:null,
+  items:[['Orange','برتقال',15],['Citron','حامض',15],['Gingembre','زنجبيل',20],['Pomme','تفاح',18],['Banane','موز',18],['Avocat','أفوكادو',20],['Panaché','بناشي',20],['Fraise','فريز',20],['Avocat fruits secs','أفوكادو بالفواكه الجافة',28],['Papaye','بابايا',20],['Mangue','مانجو',20,null,'mangue'],['Ananas','أناناس',20],['Amande','لوز',20],['Kiwi','كيوي',20],['Exotique','إكزوتيك',20],['Dragon','فاكهة التنين',25],['Bogos','بوغوس',25],['Fruits rouges','الفواكه الحمراء',25]]},
+ {id:'zaz', img:null, t:{ar:'زعزع',fr:'Za3za3',en:'Za3za3',de:'Za3za3',es:'Za3za3'},
   d:{ar:'كاس ديال الفواكه الطرية بالكريمة.',fr:'Coupe de fruits frais et crème.',en:'Cup of fresh fruit and cream.',de:'Becher mit frischem Obst und Sahne.',es:'Copa de fruta fresca con nata.'},
-  items:[['Za3za3','زعزع',[['Petit',18],['Moyen',25],['Grand',30]]],["Za3za3 O'FAMILY",'زعزع أوفاميلي',45]]},
- {id:'mojito', img:'mojito', t:{ar:'موهيتو',fr:'Mojitos',en:'Mojitos',de:'Mojitos',es:'Mojitos'}, d:null,
-  items:[['Mojito classique','موهيتو كلاسيك',20],['Mojito fraise','موهيتو بالفريز',25],['Mojito pêche','موهيتو بالخوخ',25],['Blue Sky Mojito','بلو سكاي',25]]},
- {id:'crepes', img:'crepe', t:{ar:'كريب',fr:'Crêpes',en:'Crêpes',de:'Crêpes',es:'Crêpes'}, d:null,
-  items:[['Nutella','نوتيلا',18],["Amlou d'amande",'أملو باللوز',20,D('لوز، زيت أركان وعسل','Amandes, huile d’argan et miel')],['Nutella banane','نوتيلا وموز',25],['Kunafa pistache','كنافة بالفستق',35],["Crêpe O'FAMILY",'كريب أوفاميلي',45]]},
- {id:'desserts', img:'tira', t:{ar:'الحلويات',fr:'Desserts',en:'Desserts',de:'Desserts',es:'Postres'}, d:null,
-  items:[['Salade de fruits','سلطة الفواكه',30],['Raïb aux fruits','رايب بالفواكه',30],['Avocat fruits','أفوكادو بالفواكه',40],['Tarte Oreo','تارت أوريو',15],['Tarte Lotus','تارت لوتس',20,null,'lotus'],['Tarte au citron','تارت الحامض',20],['Tarte aux fraises','تارت الفريز',20],['Tarte aux amandes','تارت اللوز',20],['Millefeuille','ميلفاي',10,null,'mille'],['Millefeuille aux amandes','ميلفاي باللوز',15,null,'mille'],['Flan caramel','فلان كراميل',10,null,'flan'],['Flan royal','فلان روايال',15,null,'flan'],['Cuajada','كواخادا',15],['Tiramisu','تيراميسو',20]]},
- {id:'panuozzi', img:'sandwich', sig:true, t:{ar:'بانوزو',fr:'Panuozzi',en:'Panuozzi',de:'Panuozzi',es:'Panuozzi'},
+  items:[['Za3za3','زعزع',[['Petit',18],['Moyen',25],['Grand',30]],null,'za3za3'],["Za3za3 O'FAMILY",'زعزع أوفاميلي',45,null,'za3za3']]},
+ {id:'mojito', img:null, t:{ar:'موهيتو',fr:'Mojitos',en:'Mojitos',de:'Mojitos',es:'Mojitos'}, d:null,
+  items:[['Mojito classique','موهيتو كلاسيك',20],['Mojito fraise','موهيتو بالفريز',25],['Mojito pêche','موهيتو بالخوخ',25],['Blue Sky Mojito','بلو سكاي',25,null,'mojito']]},
+ {id:'crepes', img:null, t:{ar:'كريب',fr:'Crêpes',en:'Crêpes',de:'Crêpes',es:'Crêpes'}, d:null,
+  items:[['Nutella','نوتيلا',18],["Amlou d'amande",'أملو باللوز',20,D('لوز، زيت أركان وعسل','Amandes, huile d’argan et miel')],['Nutella banane','نوتيلا وموز',25],['Kunafa pistache','كنافة بالفستق',35,null,'crepe'],["Crêpe O'FAMILY",'كريب أوفاميلي',45]]},
+ {id:'desserts', img:null, t:{ar:'الحلويات',fr:'Desserts',en:'Desserts',de:'Desserts',es:'Postres'}, d:null,
+  items:[['Salade de fruits','سلطة الفواكه',30],['Raïb aux fruits','رايب بالفواكه',30],['Avocat fruits','أفوكادو بالفواكه',40],['Tarte Oreo','تارت أوريو',15],['Tarte Lotus','تارت لوتس',20,null,'lotus'],['Tarte au citron','تارت الحامض',20],['Tarte aux fraises','تارت الفريز',20],['Tarte aux amandes','تارت اللوز',20],['Millefeuille','ميلفاي',10,null,'mille'],['Millefeuille aux amandes','ميلفاي باللوز',15],['Flan caramel','فلان كراميل',10,null,'flan'],['Flan royal','فلان روايال',15],['Cuajada','كواخادا',15],['Tiramisu','تيراميسو',20,null,'tira']]},
+ {id:'panuozzi', img:null, sig:true, t:{ar:'بانوزو',fr:'Panuozzi',en:'Panuozzi',de:'Panuozzi',es:'Panuozzi'},
   d:{ar:'ساندويتش نابوليتاني بعجينة البيتزا، مطيب فالفران.',fr:'Sandwich napolitain en pâte à pizza, cuit au four.',en:'Neapolitan sandwich made with pizza dough, baked in the oven.',de:'Neapolitanisches Sandwich aus Pizzateig, im Ofen gebacken.',es:'Sándwich napolitano con masa de pizza, horneado.'},
-  items:[['Panuozzo classique','كلاسيك',39],['Panuozzo poulet','بالدجاج',45],['Panuozzo viande hachée','باللحم المفروم',50],['Panuozzo fruits de mer','بفواكه البحر',55]]},
- {id:'dwichs', img:'sandwich', t:{ar:'ساندويتش',fr:'Dwichs',en:'Sandwiches',de:'Sandwiches',es:'Sándwiches'}, d:null,
+  items:[['Panuozzo classique','كلاسيك',39],['Panuozzo poulet','بالدجاج',45,null,'sandwich'],['Panuozzo viande hachée','باللحم المفروم',50],['Panuozzo fruits de mer','بفواكه البحر',55]]},
+ {id:'dwichs', img:null, t:{ar:'ساندويتش',fr:'Dwichs',en:'Sandwiches',de:'Sandwiches',es:'Sándwiches'}, d:null,
   items:[['Dwich poulet','دويتش بالدجاج',50],['Dwich mixte','دويتش مشكل',60],['Dwich fruits de mer','دويتش بفواكه البحر',65]]},
  {id:'plats', img:null, t:{ar:'أطباقنا',fr:'Nos plats',en:'Main dishes',de:'Hauptgerichte',es:'Platos principales'}, d:null,
   items:[['Brochettes de poulet','قطبان الدجاج',45],['Brochettes de viande hachée','قطبان الكفتة',55],['Brochettes mixtes','قطبان مشكلة',50],['Suprême de poulet','صدر الدجاج',55]]},
  {id:'pasticcio', img:'pasticho', t:{ar:'باستيتشو',fr:'Pasticcio',en:'Pasticcio',de:'Pasticcio',es:'Pasticcio'},
   d:{ar:'معكرونة مگراتينية فالفران.',fr:'Gratin de pâtes au four.',en:'Oven-baked pasta gratin.',de:'Überbackener Nudelauflauf.',es:'Gratinado de pasta al horno.'},
   items:[['Pasticcio charcuterie','بالشاركوتري',30],['Pasticcio poulet','بالدجاج',30],['Pasticcio viande hachée','باللحم المفروم',40],['Pasticcio mixte','مشكل',35],['Pasticcio fruits de mer','بفواكه البحر',40]]},
- {id:'pizza', img:'pizza', t:{ar:'بيتزا',fr:'Pizza',en:'Pizza',de:'Pizza',es:'Pizza'}, d:null,
-  items:[['Margherita','مارغريتا',[['Moyenne',30],['Mini',15]]],['Végétarienne','نباتية',[['Moyenne',35],['Mini',20]]],['Thon','تونة',[['Moyenne',40],['Mini',20]]],['Poulet','دجاج',[['Moyenne',40],['Mini',20]]],['Viande hachée','لحم مفروم',[['Moyenne',60],['Mini',25]]],['Fruits de mer','فواكه البحر',[['Moyenne',60],['Mini',30]]],['Quatre saisons','الفصول الأربعة',60]]}
+ {id:'pizza', img:null, t:{ar:'بيتزا',fr:'Pizza',en:'Pizza',de:'Pizza',es:'Pizza'}, d:null,
+  items:[['Margherita','مارغريتا',[['Moyenne',30],['Mini',15]]],['Végétarienne','نباتية',[['Moyenne',35],['Mini',20]]],['Thon','تونة',[['Moyenne',40],['Mini',20]]],['Poulet','دجاج',[['Moyenne',40],['Mini',20]]],['Viande hachée','لحم مفروم',[['Moyenne',60],['Mini',25]]],['Fruits de mer','فواكه البحر',[['Moyenne',60],['Mini',30]],null,'pizza'],['Quatre saisons','الفصول الأربعة',60]]}
 ];
 const all=[], q={};
 cats.forEach(c=>c.items.forEach(i=>{
