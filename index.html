@@ -374,6 +374,11 @@ $('clear').onclick=()=>{ for(const k in q) q[k]=0; update(); $('sheet').classLis
 $('copy').onclick=async()=>{ try{await navigator.clipboard.writeText(text());$('copy').textContent=t('copied');}catch(e){$('copy').textContent=t('copyfail');} setTimeout(()=>$('copy').textContent=t('copy'),2200); };
 try{const s=JSON.parse(localStorage.getItem('ofam-cart2')||'{}');for(const k in s) if(price(k)) q[k]=s[k];}catch(e){}
 lang(L);
+try{const tq=new URLSearchParams(location.search).get('t');if(tq&&/^\d{1,2}$/.test(tq)){
+  $('tbl').value=tq;$('tbl').readOnly=true;$('tbl').style.fontWeight='700';
+  const db=$('mode').querySelector('[data-m="deliv"]');if(db)db.style.display='none';
+  mode='table';$('ftable').hidden=false;$('fdeliv').hidden=true;
+}}catch(_){}
 function route(){
   const isQr=location.hash==='#qr';
   $('menuview').style.display=isQr?'none':'block';
