@@ -339,8 +339,14 @@ function lang(l){
   $('lang').innerHTML=LANGS.map(([k,s])=>`<button type="button" data-l="${k}" aria-pressed="${k===L}" lang="${k}">${s}</button>`).join('');
   hint(); chips(); update();
 }
+const HOOK='https://hook.eu1.make.com/5bbj51qax7k5p249xh34cuaralxlbsbf';
+let oid='';
+const newId=()=>{const d=new Date();oid='OF-'+String(d.getDate()).padStart(2,'0')+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,5).toUpperCase();};
+function payload(){let lines=[],n=0,s=0;for(const k in q){if(q[k]){const p=price(k);n+=q[k];s+=p*q[k];lines.push(`${q[k]} × ${k} = ${p*q[k]} DH`);}}
+  return {order_id:oid,type:mode==='table'?'Sur place':'Livraison',place:mode==='table'?('Table '+($('tbl').value||'?')):($('addr').value||'?'),items:lines.join('\n'),count:n,total:s,lang:L,source:'Menu QR'};}
+function logOrder(){try{const b=new URLSearchParams(payload());if(!(navigator.sendBeacon&&navigator.sendBeacon(HOOK,b)))fetch(HOOK,{method:'POST',mode:'no-cors',keepalive:true,body:b});}catch(_){}}
 function text(){
-  let o=t('otitle')+'\n'+(mode==='table'?`${t('otable')} ${$('tbl').value||'—'}`:`${t('odeliv')} · ${$('addr').value||'—'}`)+'\n\n',s=0;
+  let o=t('otitle')+' · '+oid+'\n'+(mode==='table'?`${t('otable')} ${$('tbl').value||'—'}`:`${t('odeliv')} · ${$('addr').value||'—'}`)+'\n\n',s=0;
   for(const k in q){ if(q[k]){ const p=price(k); s+=p*q[k]; o+=`${q[k]} × ${k} = ${p*q[k]} DH\n`; } }
   return o+`\n${t('total')}: ${s} DH`;
 }
@@ -355,13 +361,14 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)
   try{b.scrollIntoView({block:'nearest',inline:'center'});}catch(_){}
   try{const y=document.querySelector('nav').getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y);}catch(_){}
 });
-$('open').onclick=()=>{ $('wa').href='https://wa.me/212654464357?text='+encodeURIComponent(text()); $('sheet').classList.add('on'); };
+$('open').onclick=()=>{ newId(); $('wa').href='https://wa.me/212654464357?text='+encodeURIComponent(text()); $('sheet').classList.add('on'); };
 $('sheet').addEventListener('click',e=>{ if(e.target===$('sheet')) $('sheet').classList.remove('on'); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('sheet').classList.remove('on'); });
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
   $('mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('ftable').hidden=mode!=='table'; $('fdeliv').hidden=mode!=='deliv'; hint();
   $('wa').href='https://wa.me/212654464357?text='+encodeURIComponent(text());});
+$('wa').addEventListener('click',()=>{$('wa').href='https://wa.me/212654464357?text='+encodeURIComponent(text());logOrder();});
 ['tbl','addr'].forEach(id=>$(id).addEventListener('input',()=>{$('wa').href='https://wa.me/212654464357?text='+encodeURIComponent(text());}));
 $('clear').onclick=()=>{ for(const k in q) q[k]=0; update(); $('sheet').classList.remove('on'); };
 $('copy').onclick=async()=>{ try{await navigator.clipboard.writeText(text());$('copy').textContent=t('copied');}catch(e){$('copy').textContent=t('copyfail');} setTimeout(()=>$('copy').textContent=t('copy'),2200); };
