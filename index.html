@@ -29,17 +29,39 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .qrl{color:var(--acc2)}
 @media(max-width:420px){.lang button{min-width:36px}.top img{height:38px}}
 
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:10px;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#FFFCF5,#EFE3CB);border:1px solid var(--line);min-height:290px}
-.hero .txt{padding:28px 26px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--acc2);font-weight:700;font-size:14px}
+.hero{position:relative;border-radius:30px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#FFFDF7 0%,#F6EBD5 55%,#EDDDBD 100%);border:1px solid var(--line);box-shadow:0 18px 40px -24px #6a463055;max-width:620px;margin:0 auto}
+.hero::after{content:"";position:absolute;inset:8px;border:1px solid #c49a3c40;border-radius:24px;pointer-events:none}
+.stage{position:relative;height:250px;display:grid;place-items:center}
+.arch{position:absolute;bottom:18px;width:190px;height:220px;border-radius:95px 95px 18px 18px;background:linear-gradient(180deg,#5E7F4522,#5E7F4510);border:1.5px solid #c49a3c88}
+.arch::before{content:"";position:absolute;inset:8px;border-radius:87px 87px 12px 12px;border:1px dashed #c49a3c55}
+.glow{position:absolute;bottom:0;width:320px;height:90px;border-radius:50%;background:radial-gradient(closest-side,#c49a3c3a,transparent)}
+.dish{position:absolute;filter:drop-shadow(0 14px 14px #6a463045);animation:hfloat 5s ease-in-out infinite}
+.d-main{height:225px;bottom:14px;z-index:3}
+.d-l{width:132px;bottom:10px;left:8%;z-index:2;animation-delay:-1.6s}
+.d-r{width:132px;bottom:12px;right:8%;z-index:2;animation-delay:-3.2s}
+@keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.spark{position:absolute;color:var(--acc);font-size:14px;animation:htw 3s ease-in-out infinite}
+@keyframes htw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.9;transform:scale(1.1)}}
+.hero .txt{position:relative;text-align:center;padding:6px 22px 22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--acc2);font-weight:800;font-size:14px}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px #5e7f4530}
-.hero h1{font:700 clamp(34px,6.6vw,56px)/1.15 "Aref Ruqaa",Cairo;margin:8px 0 8px;color:var(--acc)}
-html[lang=fr] .hero h1,html[lang=en] .hero h1,html[lang=de] .hero h1{font-family:"Playfair Display",serif;line-height:1.08}
-.hero p{margin:0;color:var(--mute);max-width:36ch}
-.feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.feats span{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 11px;font-size:13px;font-weight:600}
-.hero .art{position:relative;height:100%;min-height:260px;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#c49a3c33,transparent 65%)}
-.hero .art img{width:86%;max-width:360px;max-height:250px;object-fit:contain;filter:drop-shadow(0 14px 16px #6a463040)}
+.hero h1{font:700 clamp(42px,12vw,64px)/1.15 "Aref Ruqaa",Cairo;margin:10px 0 2px;background:linear-gradient(180deg,#D9B25A 0%,#B48526 60%,#9C7424 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[lang=fr] .hero h1,html[lang=en] .hero h1,html[lang=de] .hero h1,html[lang=es] .hero h1{font-family:"Playfair Display",serif;font-size:clamp(30px,8vw,44px);line-height:1.12}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--acc);margin:2px 0 10px}
+.orn b{height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--acc))}
+.orn b:last-child{transform:scaleX(-1)}
+.hero p{margin:0 auto;max-width:24ch;color:#6A4630;font-size:18px;font-weight:800;line-height:1.7}
+.cta{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.cta a{border-radius:16px;height:52px;padding:0 14px;white-space:nowrap;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.cta .p{background:#6A4630;color:#FFF8EA;box-shadow:0 10px 20px -10px #6a4630aa;flex:1.2}
+.cta .s{background:#fff;color:#6A4630;border:1.5px solid var(--acc);flex:1}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 0;background:#5E7F450f;border:1px solid #5E7F4530;border-radius:18px;padding:10px 4px}
+.feats span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;text-align:center;padding:0 4px}
+.feats span+span{border-inline-start:1px solid #5E7F4530}
+.feats em{font-style:normal;font-size:20px}
+.hero .fade{animation:hup .8s ease both}
+@keyframes hup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dish,.spark,.hero .fade{animation:none}}
 
 .sec-h{display:flex;align-items:end;justify-content:space-between;margin:28px 2px 12px}
 .sec-h h2{font:700 26px/1.1 "Playfair Display",Cairo;margin:0;color:#6A4630}
@@ -108,6 +130,7 @@ html[lang=ar] .cat h2{font-family:"Aref Ruqaa",Cairo}
 .seg button{border:0;border-radius:11px;background:transparent;padding:10px;font-weight:700;min-height:44px}
 .seg button[aria-pressed=true]{background:var(--acc);color:#fff}
 .fld{display:block;margin-bottom:10px}
+[hidden]{display:none!important}
 .fld input{width:100%;font:16px Cairo;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px}
 .line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .line .nm{font-weight:700}
@@ -133,7 +156,6 @@ html[lang=ar] .cat h2{font-family:"Aref Ruqaa",Cairo}
 .scan{margin-top:24px;font:700 28px/1 "Playfair Display",Cairo;color:var(--acc2)}
 .scan small{display:block;font:600 14px Cairo;color:var(--mute);margin-top:8px}
 .back{display:inline-block;margin-top:20px;color:var(--mute)}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .art{min-height:180px;order:-1}.hero .txt{padding:4px 22px 24px}}
 </style>
 </head>
 <body>
@@ -145,13 +167,19 @@ html[lang=ar] .cat h2{font-family:"Aref Ruqaa",Cairo}
   </header>
 
   <section class="hero">
-    <div class="txt">
-      <span class="eyebrow"><i></i><span data-i="eyebrow"></span></span>
-      <h1 data-i="h1"></h1>
-      <p data-i="lead"></p>
-      <div class="feats"><span data-i="f1"></span><span data-i="f2"></span><span data-i="f3"></span></div>
+    <div class="stage" aria-hidden="true">
+      <div class="glow"></div><div class="arch"></div>
+      <span class="spark" style="top:30px;right:24%">✦</span><span class="spark" style="top:62px;left:20%;animation-delay:-1s">✦</span><span class="spark" style="top:18px;left:38%;font-size:10px;animation-delay:-2s">✦</span>
+      <img class="dish d-l" src="./pizza.webp" alt=""><img class="dish d-main" src="./za3za3.webp" alt=""><img class="dish d-r" src="./ftour.webp" alt="">
     </div>
-    <div class="art"><img src="./za3za3.webp" alt=""></div>
+    <div class="txt">
+      <span class="eyebrow fade"><i></i><span data-i="eyebrow"></span></span>
+      <h1 class="fade" data-i="h1"></h1>
+      <div class="orn fade" aria-hidden="true"><b></b>✦<b></b></div>
+      <p class="fade" data-i="lead"></p>
+      <div class="cta fade"><a class="p" href="#chips" data-i="cta1"></a><a class="s" href="#car" data-i="cta2"></a></div>
+      <div class="feats fade"><span><em>🛵</em><b data-i="f1"></b></span><span><em>🍹</em><b data-i="f2"></b></span><span><em>👨‍👩‍👧</em><b data-i="f3"></b></span></div>
+    </div>
   </section>
 
   <div class="sec-h"><h2 data-i="top"></h2><small data-i="swipe"></small></div>
@@ -210,9 +238,11 @@ html[lang=ar] .cat h2{font-family:"Aref Ruqaa",Cairo}
 const MENU_URL = 'https://ofamily-martil.github.io/';
 const LANGS = [['ar','ع'],['fr','FR'],['en','EN'],['de','DE'],['es','ES']];
 const T = {
- eyebrow:{ar:'مرحبا بيك فالعائلة',fr:'Bienvenue dans la famille',en:'Welcome to the family',de:'Willkommen in der Familie',es:'Bienvenidos a la familia'},
+ eyebrow:{ar:'مرحبا بيك',fr:'Bienvenue',en:'Welcome',de:'Willkommen',es:'Bienvenido'},
  h1:{ar:'نكهات تجمعنا',fr:'Des saveurs qui nous rassemblent',en:'Flavours that bring us together',de:'Aromen, die uns verbinden',es:'Sabores que nos unen'},
- lead:{ar:'من الفطور حتى العشا: فطورات، بانوزو، بيتزا، باستيتشو، كريب، حلويات، عصائر طبيعية وزعزع.',fr:'Du petit-déjeuner au dîner : ftours, panuozzi, pizzas, pasticcio, crêpes, desserts, jus naturels et za3za3.',en:'From breakfast to dinner: Moroccan breakfasts, panuozzi, pizza, pasticcio, crêpes, desserts, fresh juices and za3za3.',de:'Vom Frühstück bis zum Abendessen: Frühstück, Panuozzi, Pizza, Pasticcio, Crêpes, Desserts, frische Säfte und Za3za3.',es:'Del desayuno a la cena: desayunos marroquíes, panuozzi, pizzas, pasticcio, crêpes, postres, zumos naturales y za3za3.'},
+ lead:{ar:'هنا نتا ماشي زبون… نتا من الفاميلي.',fr:'Ici, vous n\'êtes pas un client… vous êtes de la famille.',en:'Here, you\'re not a customer… you\'re family.',de:'Hier sind Sie kein Kunde… Sie gehören zur Familie.',es:'Aquí no eres un cliente… eres de la familia.'},
+ cta1:{ar:'شوف المنيو ↓',fr:'Voir le menu ↓',en:'See the menu ↓',de:'Zum Menü ↓',es:'Ver el menú ↓'},
+ cta2:{ar:'⭐ المميزين',fr:'⭐ Signatures',en:'⭐ Signatures',de:'⭐ Spezialitäten',es:'⭐ Especiales'},
  f1:{ar:'توصيل فمرتيل',fr:'Livraison à Martil',en:'Delivery in Martil',de:'Lieferung in Martil',es:'Entrega en Martil'},
  f2:{ar:'عصائر طبيعية',fr:'Jus naturels',en:'Fresh juices',de:'Frische Säfte',es:'Zumos naturales'},
  f3:{ar:'جلسة عائلية',fr:'Espace familial',en:'Family seating',de:'Familienplätze',es:'Espacio familiar'},
@@ -324,8 +354,9 @@ function chips(){ $('chips').innerHTML=cats.map(c=>`<button class="chip" type="b
 function totals(){
   let n=0,s=0,rows='';
   for(const k in q){ if(!q[k]) continue; const p=price(k); n+=q[k]; s+=q[k]*p;
-    rows+=`<div class="line"><span class="nm" dir="ltr">${esc(k)}<small>× ${q[k]} · ${q[k]*p} DH</small></span>${ctl(k)}</div>`; }
+    rows+=`<div class="line"><span class="nm" dir="ltr">${esc(k)}<small>× ${q[k]}${TBL?'':' · '+q[k]*p+' DH'}</small></span>${ctl(k)}</div>`; }
   $('cnt').textContent=n; $('sum').textContent=s+' DH'; $('tot').textContent=s+' DH';
+  $('sum').style.display=TBL?'none':''; $('tot').parentElement.style.display=TBL?'none':'';
   $('lines').innerHTML=rows||`<p class="empty">${t('empty')}</p>`;
   $('bar').classList.toggle('on',n>0);
   try{localStorage.setItem('ofam-cart2',JSON.stringify(q))}catch(e){}
@@ -349,8 +380,8 @@ function payload(){let lines=[],n=0,s=0;for(const k in q){if(q[k]){const p=price
 function logOrder(){try{const b=new URLSearchParams(payload());if(!(navigator.sendBeacon&&navigator.sendBeacon(HOOK,b)))fetch(HOOK,{method:'POST',mode:'no-cors',keepalive:true,body:b});}catch(_){}}
 function text(){
   let o=t('otitle')+' · '+oid+'\n'+(mode==='table'?(TBL?`${t('table')} · QR ${TREF.toUpperCase()}`:`${t('otable')} ${$('tbl').value||'—'}`):`${t('odeliv')} · ${$('addr').value||'—'}`)+'\n\n',s=0;
-  for(const k in q){ if(q[k]){ const p=price(k); s+=p*q[k]; o+=`${q[k]} × ${k} = ${p*q[k]} DH\n`; } }
-  return o+`\n${t('total')}: ${s} DH`;
+  for(const k in q){ if(q[k]){ const p=price(k); s+=p*q[k]; o+=TBL?`${q[k]} × ${k}\n`:`${q[k]} × ${k} = ${p*q[k]} DH\n`; } }
+  return TBL?o.trimEnd():o+`\n${t('total')}: ${s} DH`;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
@@ -385,6 +416,7 @@ try{const TC={"5549": 1, "4uhx": 2, "sy3a": 3, "5hn5": 4, "wdjs": 5, "s8hr": 6, 
   const TL={ar:'✓ الطلب مربوط بالطاولة ديالك',fr:'✓ Commande liée à votre table',en:'✓ Order linked to your table',de:'✓ Bestellung mit Ihrem Tisch verknüpft',es:'✓ Pedido vinculado a tu mesa'};
   const upd=()=>{lk.textContent=TL[L]||TL.fr;};upd();$('ftable').after(lk);
   document.addEventListener('click',e=>{if(e.target.closest('[data-l]'))setTimeout(upd,0);});
+  update();
 }}catch(_){}
 function route(){
   const isQr=location.hash==='#qr';
