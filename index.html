@@ -131,6 +131,7 @@ html[lang=ar] .cat h2{font-family:"Aref Ruqaa",Cairo}
 .seg button[aria-pressed=true]{background:var(--acc);color:#fff}
 .fld{display:block;margin-bottom:10px}
 [hidden]{display:none!important}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.soc a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--acc);color:#6A4630;font-weight:800;text-decoration:none;font-size:15px}.soc a svg{color:var(--acc2)}
 .fld input{width:100%;font:16px Cairo;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px}
 .line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .line .nm{font-weight:700}
@@ -194,10 +195,10 @@ html[lang=ar] .cat h2{font-family:"Aref Ruqaa",Cairo}
     <div><b data-i="i1h"></b><span data-i="i1"></span></div>
     <div><b data-i="i2h"></b><span data-i="i2"></span></div>
     <div><b data-i="i4h"></b><span data-i="i4"></span><br><a class="qrl" dir="ltr" href="https://wa.me/212654464357">06 54 46 43 57</a></div>
-    <div><b data-i="i3h"></b><span><a href="https://instagram.com/ofamily.2" class="qrl" dir="ltr">@ofamily.2</a> <span data-i="i3"></span></span></div>
+    <div><b data-i="i3h"></b><span class="soc"><a href="https://www.instagram.com/ofamily.2/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@ofamily.2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.6 3c.3 2.2 1.7 3.8 3.9 4v3c-1.4.1-2.7-.3-3.9-1v6.3c0 3.4-2.6 5.7-5.7 5.7S5.2 18.6 5.2 15.5c0-3.3 2.9-5.9 6.4-5.5v3.1c-1.6-.4-3.2.8-3.2 2.4 0 1.4 1.1 2.5 2.5 2.5s2.6-1 2.6-2.6V3h3.1z"/></svg><span>TikTok</span></a></span></div>
   </div>
 </div>
-<p class="note"><span data-i="note"></span><br><a class="qrl" href="#qr" data-i="qrlink"></a></p>
+<p class="note"><span data-i="note"></span></p>
 
 <div class="bar" id="bar"><button id="open" type="button"><span class="n" id="cnt">0</span><span data-i="view"></span><span class="s" id="sum">0 DH</span></button></div>
 
@@ -262,15 +263,15 @@ const T = {
  copied:{ar:'تنسخ الطلب ✓',fr:'Commande copiée ✓',en:'Order copied ✓',de:'Kopiert ✓',es:'Pedido copiado ✓'},
  copyfail:{ar:'ما تنسخش، صوّر الشاشة',fr:'Échec, faites une capture d’écran',en:'Couldn’t copy, take a screenshot',de:'Fehlgeschlagen, bitte Screenshot machen',es:'No se pudo copiar, haz una captura de pantalla'},
  clear:{ar:'مسح الطلب',fr:'Vider la commande',en:'Clear order',de:'Bestellung leeren',es:'Vaciar pedido'},
- hintT:{ar:'صيفط الطلب فالواتساب، ولا ورّي هاد الشاشة للسرفور.',fr:'Envoyez la commande sur WhatsApp ou montrez cet écran au serveur.',en:'Send the order on WhatsApp, or show this screen to the waiter.',de:'Bestellung per WhatsApp senden oder diesen Bildschirm der Bedienung zeigen.',es:'Envía el pedido por WhatsApp o enseña esta pantalla al camarero.'},
+ hintT:{ar:'صيفط الطلب فالواتساب، والفريق غادي يجيبو ليك للطبلة.',fr:'Envoyez la commande sur WhatsApp, l’équipe vous la servira à table.',en:'Send the order on WhatsApp and the team will serve it at your table.',de:'Bestellung per WhatsApp senden – wir servieren sie an Ihrem Tisch.',es:'Envía el pedido por WhatsApp y el equipo te lo servirá en la mesa.'},
  hintD:{ar:'صيفط الطلب فالواتساب، وغادي يأكد معاك الفريق التوصيل.',fr:'Envoyez la commande sur WhatsApp, l’équipe vous confirmera la livraison.',en:'Send the order on WhatsApp and the team will confirm delivery.',de:'Bestellung per WhatsApp senden, das Team bestätigt die Lieferung.',es:'Envía el pedido por WhatsApp y el equipo te confirmará la entrega.'},
  empty:{ar:'ماكاين حتى صنف فالطلب.',fr:'Votre commande est vide.',en:'Your order is empty.',de:'Ihre Bestellung ist leer.',es:'Tu pedido está vacío.'},
  i1h:{ar:'التوصيل',fr:'Livraison',en:'Delivery',de:'Lieferung',es:'Entrega'},
  i1:{ar:'فمرتيل والمناطق القريبة. الخلاص نقدًا ملي توصلك.',fr:'Martil et environs. Paiement en espèces à la livraison.',en:'Martil and nearby areas. Cash on delivery.',de:'Martil und Umgebung. Barzahlung bei Lieferung.',es:'Martil y alrededores. Pago en efectivo a la entrega.'},
  i2h:{ar:'فالمحل',fr:'Sur place',en:'Dine in',de:'Vor Ort',es:'En el local'},
- i2:{ar:'كتب رقم الطاولة، وورّي الطلب للسرفور.',fr:'Indiquez votre table et montrez la commande au serveur.',en:'Enter your table number and show the order to the waiter.',de:'Tischnummer eingeben und die Bestellung der Bedienung zeigen.',es:'Indica tu número de mesa y enseña el pedido al camarero.'},
+ i2:{ar:'سكاني الكيو اللي فوق الطبلة ديالك، ختار، والطلب كيوصلنا نيشان.',fr:'Scannez le QR de votre table, choisissez, et la commande nous arrive directement.',en:'Scan the QR on your table, choose, and your order reaches us directly.',de:'QR-Code am Tisch scannen, auswählen – die Bestellung kommt direkt bei uns an.',es:'Escanea el QR de tu mesa, elige y el pedido nos llega directamente.'},
  i3h:{ar:'تابعنا',fr:'Suivez-nous',en:'Follow us',de:'Folgen Sie uns',es:'Síguenos'},
- i3:{ar:'على إنستغرام وتيك توك',fr:'sur Instagram et TikTok',en:'on Instagram and TikTok',de:'auf Instagram und TikTok',es:'en Instagram y TikTok'},
+ i3:{ar:'',fr:'',en:'',de:'',es:''},
  note:{ar:'الأثمنة بالدرهم · ⭐ الأطباق الخاصة بالدار · عندك شي حساسية؟ قولها لينا قبل ما تطلب',fr:'Prix en dirhams · ⭐ Signature O\'FAMILY · Une allergie ? Dites-le-nous avant de commander',en:'Prices in dirhams · ⭐ O\'FAMILY signature · Any allergy? Tell us before ordering',de:'Preise in Dirham · ⭐ O\'FAMILY Spezialität · Allergien? Bitte vor der Bestellung sagen',es:'Precios en dírhams · ⭐ Especialidad O\'FAMILY · ¿Alguna alergia? Dínoslo antes de pedir'},
  qrlink:{ar:'كارطة QR ديال الطاولة',fr:'Carte QR de table',en:'Table QR card',de:'QR-Tischkarte',es:'Tarjeta QR de mesa'},
  qrback:{ar:'رجوع للمنيو',fr:'Retour au menu',en:'Back to menu',de:'Zurück zum Menü',es:'Volver al menú'},
