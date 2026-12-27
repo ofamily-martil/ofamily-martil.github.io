@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O'FAMILY Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Aref+Ruqaa:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm family café at night, gold and sage, calm and appetising, fast for one thumb.
+   IDEA: the gold O'FAMILY logo glowing on a dark counter, real dishes under a spotlight.
+   COLOUR and TYPE: espresso ground, cream ink, logo gold accent, sage green for Arabic names; Playfair + Aref Ruqaa titles, Cairo text.
+   LAYOUT: hero with logo, signature carousel, sticky chips, cards with real photos, size buttons, cart sheet, #qr stand. */
+:root{color-scheme:light;--bg:#F7EFE0;--bg2:#FBF6EA;--card:#FFFCF5;--line:#E8DABF;--ink:#4E3626;--mute:#8C7660;--acc:#C49A3C;--acc2:#9C7424;--sage:#5E7F45;--soft:#F1E6CF}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 40% at 85% 0%,#c49a3c1c,transparent 70%),radial-gradient(50% 35% at 0% 30%,#6f8f4e14,transparent 70%)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:10px}
+.top img{height:44px;width:auto}
+.lang{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang button{border:0;background:transparent;min-width:40px;height:40px;border-radius:999px;font-weight:800;font-size:13px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff}
+.qrl{color:var(--acc2)}
+@media(max-width:420px){.lang button{min-width:36px}.top img{height:38px}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:10px;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#FFFCF5,#EFE3CB);border:1px solid var(--line);min-height:290px}
+.hero .txt{padding:28px 26px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--acc2);font-weight:700;font-size:14px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px #5e7f4530}
+.hero h1{font:700 clamp(34px,6.6vw,56px)/1.15 "Aref Ruqaa",Cairo;margin:8px 0 8px;color:var(--acc)}
+html[lang=fr] .hero h1,html[lang=en] .hero h1,html[lang=de] .hero h1{font-family:"Playfair Display",serif;line-height:1.08}
+.hero p{margin:0;color:var(--mute);max-width:36ch}
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.feats span{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 11px;font-size:13px;font-weight:600}
+.hero .art{position:relative;height:100%;min-height:260px;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#c49a3c33,transparent 65%)}
+.hero .art img{width:86%;max-width:360px;max-height:250px;object-fit:contain;filter:drop-shadow(0 14px 16px #6a463040)}
+
+.sec-h{display:flex;align-items:end;justify-content:space-between;margin:28px 2px 12px}
+.sec-h h2{font:700 26px/1.1 "Playfair Display",Cairo;margin:0;color:#6A4630}
+html[lang=ar] .sec-h h2{font-family:"Aref Ruqaa",Cairo}
+.sec-h small{color:var(--mute);font-size:13px}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.feat{flex:none;width:min(240px,70vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-align:start}
+.feat .tile{height:150px}
+.feat .bd{padding:10px 14px 14px}
+.feat h3{margin:0;font-size:16px;line-height:1.25}
+
+.tile{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#FFFFFF,#EFE3CB 80%)}
+.tile img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 6px 8px #6a463033)}
+.star{color:var(--acc);font-size:15px;margin-inline-start:4px}
+
+nav{position:sticky;top:0;z-index:8;margin-top:22px;background:#F7EFE0e6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:980px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:42px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:700;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+
+.cat h2{font:700 28px/1.1 "Playfair Display",Cairo;margin:30px 2px 4px;display:flex;align-items:baseline;gap:10px;color:#6A4630;border-bottom:1px solid var(--acc);padding-bottom:6px}
+html[lang=ar] .cat h2{font-family:"Aref Ruqaa",Cairo}
+.cat h2 small{font:600 13.5px Cairo;color:var(--mute)}
+.cat .sub{color:var(--mute);font-size:14px;margin:0 2px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;box-shadow:0 2px 8px #6a463012;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;text-align:start;width:100%}
+.item.noimg{grid-template-columns:minmax(0,1fr);padding:12px 14px}
+.item .tile{border-radius:14px;height:96px}
+.item .bd{display:flex;flex-direction:column;justify-content:space-between}
+.item h3{margin:0;font-size:16.5px;line-height:1.25}
+.item .ar{color:var(--sage);font-size:13.5px;font-weight:700}
+.item p{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
+.ft{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px;flex-wrap:wrap}
+.pr{font-weight:900;font-size:18px;color:var(--sage);white-space:nowrap}
+.pr small{font-size:12px;font-weight:700;color:var(--mute);margin-inline-start:3px}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.sz{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:5px 10px;font-size:13px;font-weight:800;min-height:40px}
+.sz b{color:var(--acc2)}
+.sz.on{background:var(--acc);border-color:var(--acc);color:#fff}.sz.on b{color:#fff}
+.add{width:40px;height:40px;border-radius:13px;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}
+.inq{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:13px;padding:3px}
+.inq button{width:36px;height:36px;border:0;border-radius:10px;background:transparent;font-size:20px;font-weight:800}
+.inq button.p{background:var(--acc);color:#fff}
+.inq output{min-width:20px;text-align:center;font-weight:800}
+
+.info{margin:36px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.info b{display:block;margin-bottom:2px}
+.info span{color:var(--mute);font-size:14px}
+.note{color:var(--mute);font-size:13px;text-align:center;padding:22px 16px 130px}
+
+.bar{position:fixed;inset-inline:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));z-index:9;transform:translateY(130%);transition:transform .3s}
+.bar.on{transform:none}
+.bar button{width:100%;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px;background:var(--acc);color:#fff;border:0;border-radius:20px;padding:12px 14px 12px 18px;font-weight:800;font-size:17px;box-shadow:0 14px 34px #6a463055}
+.bar .n{background:#fff;color:var(--acc2);border-radius:12px;min-width:34px;height:34px;display:grid;place-items:center;font-size:15px}
+.bar .s{margin-inline-start:auto;white-space:nowrap}
+
+.sheet{position:fixed;inset:0;background:#2a1e1499;z-index:20;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:var(--bg2);width:100%;max-width:620px;border-radius:28px 28px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;border:1px solid var(--line);border-bottom:0}
+.grab{width:44px;height:5px;border-radius:9px;background:#00000020;margin:2px auto 12px}
+.panel h2{font:700 26px/1.1 "Playfair Display",Cairo;margin:0 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px;margin:12px 0}
+.seg button{border:0;border-radius:11px;background:transparent;padding:10px;font-weight:700;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.fld{display:block;margin-bottom:10px}
+.fld input{width:100%;font:16px Cairo;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .nm{font-weight:700}
+.line .nm small{display:block;color:var(--mute);font-weight:600}
+.tot{display:flex;justify-content:space-between;font-size:21px;font-weight:900;padding:16px 0 8px}
+.tot span:last-child{color:var(--acc2)}
+.acts{display:grid;gap:10px;margin-top:8px}
+.acts a,.acts button{display:block;text-align:center;text-decoration:none;border-radius:16px;padding:14px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.acts .main{background:var(--acc);border-color:var(--acc);color:#fff}
+.acts .ghost{background:transparent;color:var(--mute);font-weight:600}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin:12px 0 0}
+.empty{color:var(--mute);text-align:center;padding:20px 0}
+
+#qrview{display:none;min-height:100vh;place-items:center;padding:30px 16px;background:radial-gradient(70% 50% at 50% 30%,#FBF6EA,#EFE3CB)}
+.stand{width:min(360px,100%);background:#FFFCF5;border:1.5px solid var(--acc);border-radius:26px;padding:28px 24px 26px;text-align:center;box-shadow:0 30px 60px #6a463040}
+.stand img{height:60px}
+.stand h2{font:600 15px Cairo;margin:10px 0 22px;color:var(--mute)}
+.qrbox{position:relative;background:#fff;border-radius:16px;padding:14px;width:230px;margin:0 auto}
+.cn{position:absolute;width:34px;height:34px;border:4px solid var(--acc)}
+.cn.a{top:-12px;left:-12px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}.cn.b{top:-12px;right:-12px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.cn.c{bottom:-12px;left:-12px;border-right:0;border-top:0;border-radius:0 0 0 14px}.cn.d{bottom:-12px;right:-12px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+#qr svg{display:block;width:100%;height:auto}
+.scan{margin-top:24px;font:700 28px/1 "Playfair Display",Cairo;color:var(--acc2)}
+.scan small{display:block;font:600 14px Cairo;color:var(--mute);margin-top:8px}
+.back{display:inline-block;margin-top:20px;color:var(--mute)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .art{min-height:180px;order:-1}.hero .txt{padding:4px 22px 24px}}
+</style>
+</head>
+<body>
+<div id="menuview">
+<div class="wrap">
+  <header class="top">
+    <img src="./logo.webp" alt="O'FAMILY">
+    <div class="lang" id="lang" role="group" aria-label="Language"></div>
+  </header>
+
+  <section class="hero">
+    <div class="txt">
+      <span class="eyebrow"><i></i><span data-i="eyebrow"></span></span>
+      <h1 data-i="h1"></h1>
+      <p data-i="lead"></p>
+      <div class="feats"><span data-i="f1"></span><span data-i="f2"></span><span data-i="f3"></span></div>
+    </div>
+    <div class="art"><img src="./za3za3.webp" alt=""></div>
+  </section>
+
+  <div class="sec-h"><h2 data-i="top"></h2><small data-i="swipe"></small></div>
+  <div class="car" id="car"></div>
+</div>
+
+<nav aria-label="Menu"><div class="chips" id="chips"></div></nav>
+<main class="wrap" id="list"></main>
+
+<div class="wrap">
+  <div class="info">
+    <div><b data-i="i1h"></b><span data-i="i1"></span></div>
+    <div><b data-i="i2h"></b><span data-i="i2"></span></div>
+    <div><b data-i="i4h"></b><span data-i="i4"></span><br><a class="qrl" dir="ltr" href="https://wa.me/212654464357">06 54 46 43 57</a></div>
+    <div><b data-i="i3h"></b><span><a href="https://instagram.com/ofamily.2" class="qrl" dir="ltr">@ofamily.2</a> <span data-i="i3"></span></span></div>
+  </div>
+</div>
+<p class="note"><span data-i="note"></span><br><a class="qrl" href="#qr" data-i="qrlink"></a></p>
+
+<div class="bar" id="bar"><button id="open" type="button"><span class="n" id="cnt">0</span><span data-i="view"></span><span class="s" id="sum">0 DH</span></button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="grab"></div>
+    <h2 data-i="order"></h2>
+    <div class="seg" id="mode"><button type="button" data-m="table" aria-pressed="true" data-i="table"></button><button type="button" data-m="deliv" aria-pressed="false" data-i="deliv"></button></div>
+    <label class="fld" id="ftable"><input id="tbl" inputmode="numeric" data-p="tblph"></label>
+    <label class="fld" id="fdeliv" hidden><input id="addr" data-p="addrph"></label>
+    <div id="lines"></div>
+    <div class="tot"><span data-i="total"></span><span id="tot">0 DH</span></div>
+    <div class="acts">
+      <a class="main" id="wa" href="https://wa.me/212654464357" data-i="wa"></a>
+      <button id="copy" type="button" data-i="copy"></button>
+      <button class="ghost" id="clear" type="button" data-i="clear"></button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+</div>
+</div>
+
+<div id="qrview">
+  <div>
+    <div class="stand">
+      <img src="./logo.webp" alt="O'FAMILY">
+      <h2>Menu digital · المنيو الرقمي</h2>
+      <div class="qrbox"><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i><div id="qr"></div></div>
+      <div class="scan">Scan me<small>سكاني باش تشوف المنيو · Scannez le menu</small></div>
+    </div>
+    <p style="text-align:center"><a class="back" href="#" data-i="qrback"></a></p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const MENU_URL = 'https://ofamily-martil.github.io/';
+const LANGS = [['ar','ع'],['fr','FR'],['en','EN'],['de','DE'],['es','ES']];
+const T = {
+ eyebrow:{ar:'مرحبا بيك فالعائلة',fr:'Bienvenue dans la famille',en:'Welcome to the family',de:'Willkommen in der Familie',es:'Bienvenidos a la familia'},
+ h1:{ar:'نكهات تجمعنا',fr:'Des saveurs qui nous rassemblent',en:'Flavours that bring us together',de:'Aromen, die uns verbinden',es:'Sabores que nos unen'},
+ lead:{ar:'من الفطور حتى العشا: فطورات، بانوزو، بيتزا، باستيتشو، كريب، حلويات، عصائر طبيعية وزعزع.',fr:'Du petit-déjeuner au dîner : ftours, panuozzi, pizzas, pasticcio, crêpes, desserts, jus naturels et za3za3.',en:'From breakfast to dinner: Moroccan breakfasts, panuozzi, pizza, pasticcio, crêpes, desserts, fresh juices and za3za3.',de:'Vom Frühstück bis zum Abendessen: Frühstück, Panuozzi, Pizza, Pasticcio, Crêpes, Desserts, frische Säfte und Za3za3.',es:'Del desayuno a la cena: desayunos marroquíes, panuozzi, pizzas, pasticcio, crêpes, postres, zumos naturales y za3za3.'},
+ f1:{ar:'توصيل فمرتيل',fr:'Livraison à Martil',en:'Delivery in Martil',de:'Lieferung in Martil',es:'Entrega en Martil'},
+ f2:{ar:'عصائر طبيعية',fr:'Jus naturels',en:'Fresh juices',de:'Frische Säfte',es:'Zumos naturales'},
+ f3:{ar:'جلسة عائلية',fr:'Espace familial',en:'Family seating',de:'Familienplätze',es:'Espacio familiar'},
+ top:{ar:'الأطباق الخاصة بالدار',fr:'Signature O\'FAMILY',en:'O\'FAMILY signatures',de:'O\'FAMILY Spezialitäten',es:'Especialidades O\'FAMILY'},
+ swipe:{ar:'اسحب ←',fr:'Glissez →',en:'Swipe →',de:'Wischen →',es:'Desliza →'},
+ wa:{ar:'صيفط الطلب فالواتساب',fr:'Commander sur WhatsApp',en:'Order on WhatsApp',de:'Per WhatsApp bestellen',es:'Pedir por WhatsApp'},
+ i4h:{ar:'العنوان والأوقات',fr:'Adresse et horaires',en:'Address & hours',de:'Adresse & Öffnungszeiten',es:'Dirección y horario'},
+ i4:{ar:'البيت العتيق، إقامة السعادة، مرتيل · كل نهار من 6:00 حتى 00:00',fr:'Al Bayt Al Atiq, Résidence Saada, Martil · tous les jours de 6h à minuit',en:'Al Bayt Al Atiq, Iqamat Saada, Martil · daily 6 am to midnight',de:'Al Bayt Al Atiq, Iqamat Saada, Martil · täglich 6 bis 24 Uhr',es:'Al Bayt Al Atiq, Residencia Saada, Martil · todos los días de 6:00 a 00:00'},
+ view:{ar:'شوف الطلب',fr:'Voir la commande',en:'View order',de:'Bestellung ansehen',es:'Ver pedido'},
+ order:{ar:'الطلب ديالك',fr:'Votre commande',en:'Your order',de:'Ihre Bestellung',es:'Tu pedido'},
+ table:{ar:'فالمحل',fr:'Sur place',en:'Dine in',de:'Vor Ort',es:'En el local'},
+ deliv:{ar:'توصيل',fr:'Livraison',en:'Delivery',de:'Lieferung',es:'Entrega'},
+ tblph:{ar:'رقم الطاولة',fr:'Numéro de table',en:'Table number',de:'Tischnummer',es:'Número de mesa'},
+ addrph:{ar:'الاسم والعنوان فمرتيل',fr:'Nom et adresse à Martil',en:'Name and address in Martil',de:'Name und Adresse in Martil',es:'Nombre y dirección en Martil'},
+ total:{ar:'المجموع',fr:'Total',en:'Total',de:'Gesamt',es:'Total'},
+ copy:{ar:'نسخ الطلب',fr:'Copier la commande',en:'Copy order',de:'Bestellung kopieren',es:'Copiar pedido'},
+ copied:{ar:'تنسخ الطلب ✓',fr:'Commande copiée ✓',en:'Order copied ✓',de:'Kopiert ✓',es:'Pedido copiado ✓'},
+ copyfail:{ar:'ما تنسخش، صوّر الشاشة',fr:'Échec, faites une capture d’écran',en:'Couldn’t copy, take a screenshot',de:'Fehlgeschlagen, bitte Screenshot machen',es:'No se pudo copiar, haz una captura de pantalla'},
+ clear:{ar:'مسح الطلب',fr:'Vider la commande',en:'Clear order',de:'Bestellung leeren',es:'Vaciar pedido'},
+ hintT:{ar:'صيفط الطلب فالواتساب، ولا ورّي هاد الشاشة للسرفور.',fr:'Envoyez la commande sur WhatsApp ou montrez cet écran au serveur.',en:'Send the order on WhatsApp, or show this screen to the waiter.',de:'Bestellung per WhatsApp senden oder diesen Bildschirm der Bedienung zeigen.',es:'Envía el pedido por WhatsApp o enseña esta pantalla al camarero.'},
+ hintD:{ar:'صيفط الطلب فالواتساب، وغادي يأكد معاك الفريق التوصيل.',fr:'Envoyez la commande sur WhatsApp, l’équipe vous confirmera la livraison.',en:'Send the order on WhatsApp and the team will confirm delivery.',de:'Bestellung per WhatsApp senden, das Team bestätigt die Lieferung.',es:'Envía el pedido por WhatsApp y el equipo te confirmará la entrega.'},
+ empty:{ar:'ماكاين حتى صنف فالطلب.',fr:'Votre commande est vide.',en:'Your order is empty.',de:'Ihre Bestellung ist leer.',es:'Tu pedido está vacío.'},
+ i1h:{ar:'التوصيل',fr:'Livraison',en:'Delivery',de:'Lieferung',es:'Entrega'},
+ i1:{ar:'فمرتيل والمناطق القريبة. الخلاص نقدًا ملي توصلك.',fr:'Martil et environs. Paiement en espèces à la livraison.',en:'Martil and nearby areas. Cash on delivery.',de:'Martil und Umgebung. Barzahlung bei Lieferung.',es:'Martil y alrededores. Pago en efectivo a la entrega.'},
+ i2h:{ar:'فالمحل',fr:'Sur place',en:'Dine in',de:'Vor Ort',es:'En el local'},
+ i2:{ar:'كتب رقم الطاولة، وورّي الطلب للسرفور.',fr:'Indiquez votre table et montrez la commande au serveur.',en:'Enter your table number and show the order to the waiter.',de:'Tischnummer eingeben und die Bestellung der Bedienung zeigen.',es:'Indica tu número de mesa y enseña el pedido al camarero.'},
+ i3h:{ar:'تابعنا',fr:'Suivez-nous',en:'Follow us',de:'Folgen Sie uns',es:'Síguenos'},
+ i3:{ar:'على إنستغرام وتيك توك',fr:'sur Instagram et TikTok',en:'on Instagram and TikTok',de:'auf Instagram und TikTok',es:'en Instagram y TikTok'},
+ note:{ar:'الأثمنة بالدرهم · ⭐ الأطباق الخاصة بالدار · عندك شي حساسية؟ قولها لينا قبل ما تطلب',fr:'Prix en dirhams · ⭐ Signature O\'FAMILY · Une allergie ? Dites-le-nous avant de commander',en:'Prices in dirhams · ⭐ O\'FAMILY signature · Any allergy? Tell us before ordering',de:'Preise in Dirham · ⭐ O\'FAMILY Spezialität · Allergien? Bitte vor der Bestellung sagen',es:'Precios en dírhams · ⭐ Especialidad O\'FAMILY · ¿Alguna alergia? Dínoslo antes de pedir'},
+ qrlink:{ar:'كارطة QR ديال الطاولة',fr:'Carte QR de table',en:'Table QR card',de:'QR-Tischkarte',es:'Tarjeta QR de mesa'},
+ qrback:{ar:'رجوع للمنيو',fr:'Retour au menu',en:'Back to menu',de:'Zurück zum Menü',es:'Volver al menú'},
+ otitle:{ar:"طلب O'FAMILY",fr:"Commande O'FAMILY",en:"O'FAMILY order",de:"O'FAMILY Bestellung",es:"Pedido O'FAMILY"},
+ otable:{ar:'فالمحل · طاولة',fr:'Sur place · Table',en:'Dine in · Table',de:'Vor Ort · Tisch',es:'En el local · Mesa'},
+ odeliv:{ar:'توصيل',fr:'Livraison',en:'Delivery',de:'Lieferung',es:'Entrega'},
+ plus:{ar:'زيد',fr:'Ajouter',en:'Add',de:'Hinzufügen',es:'Añadir'},
+ minus:{ar:'نقص',fr:'Retirer',en:'Remove',de:'Entfernen',es:'Quitar'}
+};
+const D = (ar,fr)=>({ar,fr});
+// item: [name, arabic, price | [[size,price],...], desc{ar,fr} | null, img override]
+const cats = [
+ {id:'ftour', img:'ftour', t:{ar:'الفطور',fr:'Petit-déjeuner',en:'Breakfast',de:'Frühstück',es:'Desayuno'},
+  d:{ar:'كل فطور: مشروب سخون على اختيارك (قهوة، أتاي ولا حليب)، ماء معدني وعصير برتقال صغير هدية.',fr:'Chaque ftour : boisson chaude au choix (café, thé ou lait), eau minérale et petit jus d’orange offert.',en:'Every breakfast: hot drink of your choice (coffee, tea or milk), mineral water and a free small orange juice.',de:'Jedes Frühstück: Heißgetränk nach Wahl (Kaffee, Tee oder Milch), Mineralwasser und ein kleiner Orangensaft gratis.',es:'Cada desayuno: bebida caliente a elegir (café, té o leche), agua mineral y un zumo de naranja pequeño de regalo.'},
+  items:[
+  ['Tétouani','تطواني',30,D('بيضة، فرماج، جبن بلدي، مورتاديلا، زيتون، زيت، خبز','1 œuf, fromage, jben beldi, mortadelle, olives, huile, pain')],
+  ['Chamali','شمالي',45,D('جوج بيضات، جبن، فرماج، فرماج أحمر، ديند مدخن، لانشون، مورتاديلا شيف، زيت، زيتون، خبز','2 œufs, jben, fromage, fromage rouge, dinde fumée, luncheon, mortadelle Chef, huile, olives, pain')],
+  ['Fassi','فاسي',45,D('طاجين الخليع بجوج بيضات، زيتون، خبز','Tajine de khlii aux 2 œufs, olives, pain')],
+  ['Beldi','بلدي',40,D('رغايف، حرشة، خبز محمص، جبن، زبدة، عسل، أملو، فرماج، زيت، زيتون','Rghaif, harcha, pain grillé, jben, beurre, miel, amlou, fromage, huile, olives')],
+  ['Jebli','جبلي',30,D('طاجين البيصارة، زيتون، زيت، خبز','Tajine de bissara, olives, huile, pain')],
+  ['Espagnol','إسباني',40,D('بيضة، فرماج مانشيغو ولا كيسو دي بولا، طماطم مهروسة، خبز محمص، زيت، زيتون','Œuf, manchego ou queso de bola, purée de tomate, pain grillé, huile, olives')],
+  ['Régime','ريجيم',45,D('جوج بيضات بوشي، فرماج أحمر، أفوكا، توست محمص، سلطة فواكه','2 œufs pochés, fromage rouge, avocat, toast grillé, salade de fruits')],
+  ["Ftour O'FAMILY",'فطور أوفاميلي',45,D('سلطة فواكه، جوج كروك بالفرماج، شاركوتري، بيضة','Salade de fruits, 2 croques au fromage, charcuterie, œuf')],
+  ['Enfant','فطور الأطفال',30,D('حليب بالشوكولا، ماء معدني، كورن فليكس، بانكيك، ياغورت','Lait au chocolat, eau minérale, corn flakes, pancakes, yaourt')]]},
+ {id:'carte', img:'omelette', t:{ar:'حسب الاختيار',fr:'À la carte',en:'À la carte',de:'À la carte',es:'A la carta'}, d:null,
+  items:[['Omelette nature','أومليت عادية',15],['Omelette fromage','أومليت بالفرماج',20],['Omelette fromage & charcuterie','أومليت بالشاركوتري',25],['Omelette fromage & champignons','أومليت بالفطر',30],['Croque-monsieur','كروك مسيو',25],['Croque-madame','كروك مدام',30],['M9ila œuf & tomate','مقلية بالبيض والطماطم',20]]},
+ {id:'entrees', img:null, t:{ar:'المقبلات',fr:'Entrées',en:'Starters',de:'Vorspeisen',es:'Entrantes'}, d:null,
+  items:[['Salade César','سلطة سيزار',30],["Salade O'FAMILY",'سلطة أوفاميلي',40],['Harira','حريرة',15,D('تمر، شباكية، بيضة مسلوقة','Dattes, chebakia, œuf dur')],['Harira complète','حريرة كاملة',25,D('تمر، شباكية، بيضة، مملحات','Dattes, chebakia, œuf, salés')],['Tchicha complète','تشيشة كاملة',15,D('شوربة الشعير','Soupe marocaine d’orge')]]},
+ {id:'jus', img:'mangue', t:{ar:'عصائر طبيعية',fr:'Jus naturels',en:'Fresh juices',de:'Frische Säfte',es:'Zumos naturales'}, d:null,
+  items:[['Orange','برتقال',15],['Citron','حامض',15],['Gingembre','زنجبيل',20],['Pomme','تفاح',18],['Banane','موز',18],['Avocat','أفوكادو',20],['Panaché','بناشي',20],['Fraise','فريز',20],['Avocat fruits secs','أفوكادو بالفواكه الجافة',28],['Papaye','بابايا',20],['Mangue','مانجو',20],['Ananas','أناناس',20],['Amande','لوز',20],['Kiwi','كيوي',20],['Exotique','إكزوتيك',20],['Dragon','فاكهة التنين',25],['Bogos','بوغوس',25],['Fruits rouges','الفواكه الحمراء',25]]},
+ {id:'zaz', img:'za3za3', t:{ar:'زعزع',fr:'Za3za3',en:'Za3za3',de:'Za3za3',es:'Za3za3'},
+  d:{ar:'كاس ديال الفواكه الطرية بالكريمة.',fr:'Coupe de fruits frais et crème.',en:'Cup of fresh fruit and cream.',de:'Becher mit frischem Obst und Sahne.',es:'Copa de fruta fresca con nata.'},
+  items:[['Za3za3','زعزع',[['Petit',18],['Moyen',25],['Grand',30]]],["Za3za3 O'FAMILY",'زعزع أوفاميلي',45]]},
+ {id:'mojito', img:'mojito', t:{ar:'موهيتو',fr:'Mojitos',en:'Mojitos',de:'Mojitos',es:'Mojitos'}, d:null,
+  items:[['Mojito classique','موهيتو كلاسيك',20],['Mojito fraise','موهيتو بالفريز',25],['Mojito pêche','موهيتو بالخوخ',25],['Blue Sky Mojito','بلو سكاي',25]]},
+ {id:'crepes', img:'crepe', t:{ar:'كريب',fr:'Crêpes',en:'Crêpes',de:'Crêpes',es:'Crêpes'}, d:null,
+  items:[['Nutella','نوتيلا',18],["Amlou d'amande",'أملو باللوز',20,D('لوز، زيت أركان وعسل','Amandes, huile d’argan et miel')],['Nutella banane','نوتيلا وموز',25],['Kunafa pistache','كنافة بالفستق',35],["Crêpe O'FAMILY",'كريب أوفاميلي',45]]},
+ {id:'desserts', img:'tira', t:{ar:'الحلويات',fr:'Desserts',en:'Desserts',de:'Desserts',es:'Postres'}, d:null,
+  items:[['Salade de fruits','سلطة الفواكه',30],['Raïb aux fruits','رايب بالفواكه',30],['Avocat fruits','أفوكادو بالفواكه',40],['Tarte Oreo','تارت أوريو',15],['Tarte Lotus','تارت لوتس',20,null,'lotus'],['Tarte au citron','تارت الحامض',20],['Tarte aux fraises','تارت الفريز',20],['Tarte aux amandes','تارت اللوز',20],['Millefeuille','ميلفاي',10,null,'mille'],['Millefeuille aux amandes','ميلفاي باللوز',15,null,'mille'],['Flan caramel','فلان كراميل',10,null,'flan'],['Flan royal','فلان روايال',15,null,'flan'],['Cuajada','كواخادا',15],['Tiramisu','تيراميسو',20]]},
+ {id:'panuozzi', img:'sandwich', sig:true, t:{ar:'بانوزو',fr:'Panuozzi',en:'Panuozzi',de:'Panuozzi',es:'Panuozzi'},
+  d:{ar:'ساندويتش نابوليتاني بعجينة البيتزا، مطيب فالفران.',fr:'Sandwich napolitain en pâte à pizza, cuit au four.',en:'Neapolitan sandwich made with pizza dough, baked in the oven.',de:'Neapolitanisches Sandwich aus Pizzateig, im Ofen gebacken.',es:'Sándwich napolitano con masa de pizza, horneado.'},
+  items:[['Panuozzo classique','كلاسيك',39],['Panuozzo poulet','بالدجاج',45],['Panuozzo viande hachée','باللحم المفروم',50],['Panuozzo fruits de mer','بفواكه البحر',55]]},
+ {id:'dwichs', img:'sandwich', t:{ar:'ساندويتش',fr:'Dwichs',en:'Sandwiches',de:'Sandwiches',es:'Sándwiches'}, d:null,
+  items:[['Dwich poulet','دويتش بالدجاج',50],['Dwich mixte','دويتش مشكل',60],['Dwich fruits de mer','دويتش بفواكه البحر',65]]},
+ {id:'plats', img:null, t:{ar:'أطباقنا',fr:'Nos plats',en:'Main dishes',de:'Hauptgerichte',es:'Platos principales'}, d:null,
+  items:[['Brochettes de poulet','قطبان الدجاج',45],['Brochettes de viande hachée','قطبان الكفتة',55],['Brochettes mixtes','قطبان مشكلة',50],['Suprême de poulet','صدر الدجاج',55]]},
+ {id:'pasticcio', img:'pasticho', t:{ar:'باستيتشو',fr:'Pasticcio',en:'Pasticcio',de:'Pasticcio',es:'Pasticcio'},
+  d:{ar:'معكرونة مگراتينية فالفران.',fr:'Gratin de pâtes au four.',en:'Oven-baked pasta gratin.',de:'Überbackener Nudelauflauf.',es:'Gratinado de pasta al horno.'},
+  items:[['Pasticcio charcuterie','بالشاركوتري',30],['Pasticcio poulet','بالدجاج',30],['Pasticcio viande hachée','باللحم المفروم',40],['Pasticcio mixte','مشكل',35],['Pasticcio fruits de mer','بفواكه البحر',40]]},
+ {id:'pizza', img:'pizza', t:{ar:'بيتزا',fr:'Pizza',en:'Pizza',de:'Pizza',es:'Pizza'}, d:null,
+  items:[['Margherita','مارغريتا',[['Moyenne',30],['Mini',15]]],['Végétarienne','نباتية',[['Moyenne',35],['Mini',20]]],['Thon','تونة',[['Moyenne',40],['Mini',20]]],['Poulet','دجاج',[['Moyenne',40],['Mini',20]]],['Viande hachée','لحم مفروم',[['Moyenne',60],['Mini',25]]],['Fruits de mer','فواكه البحر',[['Moyenne',60],['Mini',30]]],['Quatre saisons','الفصول الأربعة',60]]}
+];
+const all=[], q={};
+cats.forEach(c=>c.items.forEach(i=>{
+  const name=c.id==='pizza'?'Pizza '+i[0]:i[0];
+  all.push({n:name,ar:i[1],p:i[2],d:i[3]||null,img:i[4]||c.img,sig:!!c.sig||/O'FAMILY/.test(i[0]),c});
+}));
+const price=(n)=>{const [nm,sz]=n.split(' · ');const x=all.find(y=>y.n===nm);if(!x)return 0;return Array.isArray(x.p)?((x.p.find(s=>s[0]===sz)||[0,0])[1]):x.p;};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+let L='ar', mode='table', cur='ftour';
+const t=k=>T[k][L];
+try{const s=localStorage.getItem('ofam-lang');if(s&&T.h1[s])L=s;else{const n=(navigator.language||'ar').slice(0,2);if(T.h1[n])L=n;}}catch(e){}
+
+const tile=img=>img?`<div class="tile"><img src="./${img}.webp" alt="" loading="lazy"></div>`:'';
+const star=x=>x.sig?'<span class="star" title="Signature">★</span>':'';
+const ctl=n=>{const v=q[n]||0;return v?`<span class="inq" data-n="${esc(n)}"><button type="button" class="m" aria-label="${t('minus')}">−</button><output>${v}</output><button type="button" class="p" aria-label="${t('plus')}">+</button></span>`:`<button type="button" class="add" data-n="${esc(n)}" aria-label="${t('plus')}">+</button>`};
+const desc=x=>x.d?`<p>${esc(L==='ar'?x.d.ar:x.d.fr)}</p>`:'';
+function foot(x){
+  if(Array.isArray(x.p)) return `<div class="sizes">${x.p.map(([s,v])=>{const k=x.n+' · '+s,c=q[k]||0;return `<button type="button" class="sz${c?' on':''}" data-n="${esc(k)}">${esc(s)} <b>${v}</b>${c?' ×'+c:''}</button>`}).join('')}</div>`;
+  return `<span class="pr">${x.p}<small>DH</small></span>${ctl(x.n)}`;
+}
+function card(x){
+  return `<div class="item${x.img?'':' noimg'}">${tile(x.img)}<div class="bd"><div><h3 dir="ltr" style="text-align:start">${esc(x.n)}${star(x)}</h3><div class="ar">${esc(x.ar)}</div>${desc(x)}</div><div class="ft">${foot(x)}</div></div></div>`;
+}
+function draw(){
+  $('car').innerHTML=all.filter(x=>x.sig).map(x=>`<div class="feat">${tile(x.img||'logo')}<div class="bd"><h3 dir="ltr" style="text-align:start">${esc(x.n)}${star(x)}</h3><div class="ft">${foot(x)}</div></div></div>`).join('');
+  $('list').innerHTML=cats.filter(c=>c.id===cur).map(c=>`<section class="cat" id="c-${c.id}"><h2>${esc(c.t[L])}${L==='ar'?'':`<small>${esc(c.t.ar)}</small>`}</h2>${c.d?`<p class="sub">${esc(c.d[L])}</p>`:''}<div class="grid">${all.filter(x=>x.c===c).map(card).join('')}</div></section>`).join('');
+}
+function chips(){ $('chips').innerHTML=cats.map(c=>`<button class="chip" type="button" data-c="${c.id}" aria-pressed="${c.id===cur}">${esc(c.t[L])}</button>`).join(''); }
+function totals(){
+  let n=0,s=0,rows='';
+  for(const k in q){ if(!q[k]) continue; const p=price(k); n+=q[k]; s+=q[k]*p;
+    rows+=`<div class="line"><span class="nm" dir="ltr">${esc(k)}<small>× ${q[k]} · ${q[k]*p} DH</small></span>${ctl(k)}</div>`; }
+  $('cnt').textContent=n; $('sum').textContent=s+' DH'; $('tot').textContent=s+' DH';
+  $('lines').innerHTML=rows||`<p class="empty">${t('empty')}</p>`;
+  $('bar').classList.toggle('on',n>0);
+  try{localStorage.setItem('ofam-cart2',JSON.stringify(q))}catch(e){}
+}
+function update(){ draw(); totals(); }
+function change(n,d){ q[n]=Math.max(0,(q[n]||0)+d); update(); }
+function hint(){ $('hint').textContent=mode==='table'?t('hintT'):t('hintD'); }
+function lang(l){
+  L=l; try{localStorage.setItem('ofam-lang',l)}catch(e){}
+  document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+  $('lang').innerHTML=LANGS.map(([k,s])=>`<button type="button" data-l="${k}" aria-pressed="${k===L}" lang="${k}">${s}</button>`).join('');
+  hint(); chips(); update();
+}
+function text(){
+  let o=t('otitle')+'\n'+(mode==='table'?`${t('otable')} ${$('tbl').value||'—'}`:`${t('odeliv')} · ${$('addr').value||'—'}`)+'\n\n',s=0;
+  for(const k in q){ if(q[k]){ const p=price(k); s+=p*q[k]; o+=`${q[k]} × ${k} = ${p*q[k]} DH\n`; } }
+  return o+`\n${t('total')}: ${s} DH`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.l){ lang(b.dataset.l); return; }
+  if(b.classList.contains('add')||b.classList.contains('sz')){ change(b.dataset.n,1); return; }
+  if(b.closest('.inq')){ change(b.closest('.inq').dataset.n,b.classList.contains('p')?1:-1); return; }
+});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw();
+  try{b.scrollIntoView({block:'nearest',inline:'center'});}catch(_){}
+  try{const y=document.querySelector('nav').getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y);}catch(_){}
+});
+$('open').onclick=()=>{ $('wa').href='https://wa.me/212654464357?text='+encodeURIComponent(text()); $('sheet').classList.add('on'); };
+$('sheet').addEventListener('click',e=>{ if(e.target===$('sheet')) $('sheet').classList.remove('on'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('sheet').classList.remove('on'); });
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
+  $('mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('ftable').hidden=mode!=='table'; $('fdeliv').hidden=mode!=='deliv'; hint();
+  $('wa').href='https://wa.me/212654464357?text='+encodeURIComponent(text());});
+['tbl','addr'].forEach(id=>$(id).addEventListener('input',()=>{$('wa').href='https://wa.me/212654464357?text='+encodeURIComponent(text());}));
+$('clear').onclick=()=>{ for(const k in q) q[k]=0; update(); $('sheet').classList.remove('on'); };
+$('copy').onclick=async()=>{ try{await navigator.clipboard.writeText(text());$('copy').textContent=t('copied');}catch(e){$('copy').textContent=t('copyfail');} setTimeout(()=>$('copy').textContent=t('copy'),2200); };
+try{const s=JSON.parse(localStorage.getItem('ofam-cart2')||'{}');for(const k in s) if(price(k)) q[k]=s[k];}catch(e){}
+lang(L);
+function route(){
+  const isQr=location.hash==='#qr';
+  $('menuview').style.display=isQr?'none':'block';
+  $('qrview').style.display=isQr?'grid':'none';
+  if(isQr&&!$('qr').dataset.done){
+    try{const g=qrcode(0,'H');g.addData(MENU_URL);g.make();$('qr').innerHTML=g.createSvgTag({cellSize:6,margin:0,scalable:true});$('qr').dataset.done=1;}catch(e){$('qr').textContent='QR error';}
+  }
+  if(!isQr) scrollTo(0,0);
+}
+addEventListener('hashchange',route); route();
+}
+</script>
+</body>
+</html>
