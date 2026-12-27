@@ -301,7 +301,7 @@ const cats = [
  {id:'entrees', img:null, t:{ar:'المقبلات',fr:'Entrées',en:'Starters',de:'Vorspeisen',es:'Entrantes'}, d:null,
   items:[['Salade César','سلطة سيزار',30],["Salade O'FAMILY",'سلطة أوفاميلي',40],['Harira','حريرة',15,D('تمر، شباكية، بيضة مسلوقة','Dattes, chebakia, œuf dur')],['Harira complète','حريرة كاملة',25,D('تمر، شباكية، بيضة، مملحات','Dattes, chebakia, œuf, salés')],['Tchicha complète','تشيشة كاملة',15,D('شوربة الشعير','Soupe marocaine d’orge')]]},
  {id:'jus', img:null, t:{ar:'عصائر طبيعية',fr:'Jus naturels',en:'Fresh juices',de:'Frische Säfte',es:'Zumos naturales'}, d:null,
-  items:[['Orange','برتقال',15,null,'orange'],['Citron','حامض',15,null,'citron'],['Gingembre','زنجبيل',20,null,'gingembre'],['Pomme','تفاح',18,null,'pomme'],['Banane','موز',18,null,'banane'],['Avocat','أفوكادو',20,null,'avocat'],['Panaché','بناشي',20,null,'panache'],['Fraise','فريز',20,null,'fraise'],['Avocat fruits secs','أفوكادو بالفواكه الجافة',28,null,'avocatfs'],['Papaye','بابايا',20,null,'papaye'],['Mangue','مانجو',20,null,'mangue2'],['Ananas','أناناس',20,null,'ananas'],['Amande','لوز',20,null,'amande'],['Kiwi','كيوي',20,null,'kiwi'],['Exotique','إكزوتيك',20,null,'exotique'],['Dragon','فاكهة التنين',25,null,'dragon'],['Bogos','بوغوس',25],['Fruits rouges','الفواكه الحمراء',25,null,'rouges']]},
+  items:[['Orange','برتقال',15,null,'orange'],['Citron','حامض',15,null,'citron'],['Gingembre','زنجبيل',20,null,'gingembre'],['Pomme','تفاح',18,null,'pomme'],['Banane','موز',18,null,'banane'],['Avocat','أفوكادو',20,null,'avocat2'],['Panaché','بناشي',20,null,'panache'],['Fraise','فريز',20,null,'fraise'],['Avocat fruits secs','أفوكادو بالفواكه الجافة',28,null,'avocatfs'],['Papaye','بابايا',20,null,'papaye'],['Mangue','مانجو',20,null,'mangue2'],['Ananas','أناناس',20,null,'ananas'],['Amande','لوز',20,null,'amande'],['Kiwi','كيوي',20,null,'kiwi'],['Exotique','إكزوتيك',20,null,'exotique'],['Dragon','فاكهة التنين',25,null,'dragon'],['Bogos','بوغوس',25],['Fruits rouges','الفواكه الحمراء',25,null,'rouges']]},
  {id:'zaz', img:null, t:{ar:'زعزع',fr:'Za3za3',en:'Za3za3',de:'Za3za3',es:'Za3za3'},
   d:{ar:'كاس ديال الفواكه الطرية بالكريمة.',fr:'Coupe de fruits frais et crème.',en:'Cup of fresh fruit and cream.',de:'Becher mit frischem Obst und Sahne.',es:'Copa de fruta fresca con nata.'},
   items:[['Za3za3','زعزع',[['Petit',18],['Moyen',25],['Grand',30]],null,'za3za3'],["Za3za3 O'FAMILY",'زعزع أوفاميلي',45,null,'za3za3']]},
@@ -327,7 +327,7 @@ const cats = [
 const all=[], q={};
 cats.forEach(c=>c.items.forEach(i=>{
   const name=c.id==='pizza'?'Pizza '+i[0]:i[0];
-  all.push({n:name,ar:i[1],p:i[2],d:i[3]||null,img:i[4]||c.img,sig:!!c.sig||/O'FAMILY/.test(i[0]),c});
+  all.push({n:name,ar:i[1],p:i[2],d:i[3]||null,img:i[4]||c.img,sig:!!c.sig||/O'FAMILY/.test(i[0])||i[0]==='Bogos',c});
 }));
 const price=(n)=>{const [nm,sz]=n.split(' · ');const x=all.find(y=>y.n===nm);if(!x)return 0;return Array.isArray(x.p)?((x.p.find(s=>s[0]===sz)||[0,0])[1]):x.p;};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
