@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="light dark">
-<meta name="supported-color-schemes" content="light dark">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>O'FAMILY Menu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,9 +13,9 @@
    IDEA: the gold O'FAMILY logo glowing on a dark counter, real dishes under a spotlight.
    COLOUR and TYPE: espresso ground, cream ink, logo gold accent, sage green for Arabic names; Playfair + Aref Ruqaa titles, Cairo text.
    LAYOUT: hero with logo, signature carousel, sticky chips, cards with real photos, size buttons, cart sheet, #qr stand. */
-:root{color-scheme:light dark;--bg:#F7EFE0;--bg2:#FBF6EA;--card:#FFFCF5;--line:#E8DABF;--ink:#4E3626;--mute:#8C7660;--acc:#C49A3C;--acc2:#9C7424;--sage:#5E7F45;--soft:#F1E6CF}
-@media (prefers-color-scheme: dark){:root{--bg:#F7EFE0;--bg2:#FBF6EA;--card:#FFFCF5;--line:#E8DABF;--ink:#4E3626;--mute:#8C7660;--acc:#C49A3C;--acc2:#9C7424;--sage:#5E7F45;--soft:#F1E6CF}html,body{background:#F7EFE0;color:#4E3626}}
-input,select,textarea,button{color-scheme:light}
+:root{color-scheme:only light;--bg:#F7EFE0;--bg2:#FBF6EA;--card:#FFFCF5;--line:#E8DABF;--ink:#4E3626;--mute:#8C7660;--acc:#C49A3C;--acc2:#9C7424;--sage:#5E7F45;--soft:#F1E6CF}
+html,body,*{color-scheme:only light}
+input,select,textarea,button{color-scheme:only light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:86px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip}
